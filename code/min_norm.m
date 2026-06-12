@@ -12,6 +12,11 @@ function [norm_val,det_img_idx] = min_norm(I, v, ht)
 % Please write your code here
 %==========================================================================
     % project data on singular vector space
+    k = size(ht, 1);
+    hT = v(:, 1:k)' * I;
     % compute distance to each point
+    distances = sum((ht - hT).^2, 1);
     % find smallest distance(norm_val) and index(det_img_idx) 
+    [norm_val, det_img_idx] = min(distances);
+    norm_val = sqrt(norm_val);
 end

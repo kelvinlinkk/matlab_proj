@@ -12,8 +12,15 @@ function [v, u, ht] = comp_eig(G,p)
 
 %==========================================================================
     % compute correlation matrix
+    R = G' * G;
     % compute right singular vectors
+    [u, D] = eig(R);
+    [~, sort_idx] = sort(diag(D), 'descend');
+    u = u(:, sort_idx);
     % use computational cheaper way to compute left singular vectors
+    v = G * u;
+    v = v ./ vecnorm(v);
     % 'project' data
+    k = max(1, round(p * size(v, 2)));
+    ht = v(:, 1:k)' * G;
 end
-

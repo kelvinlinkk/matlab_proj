@@ -54,6 +54,7 @@ for idx_p = 1:length(p_all)
     xlabel('SNR (dB)');
     ylabel('Miss probability');
     grid on;
+    saveas(gcf, ['../docs/PDvsSNR_p' num2str(p) '.png']);
 end
 %% this is example on how you can view some image
 %figure;

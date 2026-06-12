@@ -6,5 +6,10 @@ function G = load_set(begin_ID, end_ID, vec_length)
 %==========================================================================
 % Please write your code here
 %==========================================================================
+num_images = end_ID - begin_ID + 1;
+G = zeros(vec_length, num_images);
+for i = begin_ID:end_ID
+    G(:, i - begin_ID + 1) = load_img(i);
+end
 
 end
